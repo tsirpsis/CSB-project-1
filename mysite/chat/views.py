@@ -7,7 +7,8 @@ def index(request):
         header = request.POST["header"]
         content = request.POST["content"]
 
-        Thread.objects.create(header=header, content=content, pub_date=timezone.now())
+        Thread.objects.create(user=request.user, header=header,
+                              content=content, pub_date=timezone.now())
         return redirect("/chat/")
 
     all_threads = Thread.objects.all()
@@ -19,7 +20,8 @@ def thread(request, thread_id):
     if request.method == "POST":
         content = request.POST["content"]
 
-        Message.objects.create(thread=thread, message=content)
+        Message.objects.create(user=request.user, thread=thread,
+                               message=content)
         return redirect(f"/chat/{thread_id}/")
 
     return render(request, "chat/thread.html", {"thread": thread})

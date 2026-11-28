@@ -6,11 +6,13 @@
     <body>
        
         <h1>{{ thread.header }}</h1>
-        <h3>{{ thread.content }}</h3>
+        <p>Creator: <b>{{ thread.user.username }}</b></p>
+        <p>{{ thread.content }}</p>
 
-       {% if thread.message_set.all %}
         <hr />
+       {% if thread.message_set.all %}
         {% for message in thread.message_set.all %}
+            <p>From: <b>{{ thread.user.username }}</b></p>
            <p>{{ message.message }}</p>
         <hr />
         {% endfor %}
@@ -18,14 +20,18 @@
             <p>No comments to this thread yet.</p>
         {% endif %}
 
-        <h2>Add new comment</h2>
 
-        <form action="" method="POST">
-            {% csrf_token %}
-            <p>Message: <br/>
-                <textarea id="content" name="content" rows="4" cols="40"></textarea></p>
-            <p><input type="submit" value="Submit"/></p>
-        </form>
+        {% if user.is_authenticated %}
+            <h2>Add new comment</h2>
 
+            <form action="" method="POST">
+                {% csrf_token %}
+                <p>Message: <br/>
+                    <textarea id="content" name="content" rows="4" cols="40"></textarea></p>
+                <p><input type="submit" value="Submit"/></p>
+            </form>
+        {% endif %}
+
+        <a href="/chat/">To home page</a>
     </body>
 </html>
