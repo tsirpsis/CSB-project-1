@@ -6,6 +6,18 @@
     <body>
 
         <h1>Welcome to chat</h1>
+
+        {% if user.is_authenticated %}
+        <p>You're logged in as {{ user.username }}.</p>
+        <form action='/logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+
+        {% else %}
+            <a href="/login/">Log in</a>
+        {% endif %}
+
         <h2>All threads</h2>
         
         {% if threads %}

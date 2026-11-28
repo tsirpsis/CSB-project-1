@@ -69,6 +69,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'mysite.wsgi.application'
 
+LOGIN_URL = '/chat/login/'
+LOGIN_REDIRECT_URL = '/chat/'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
