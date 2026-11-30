@@ -12,14 +12,13 @@
         <hr />
        {% if thread.message_set.all %}
         {% for message in thread.message_set.all %}
-            <p>From: <b>{{ thread.user.username }}</b></p>
+            <p>From: <b>{{ message.user.username }}</b></p>
            <p>{{ message.message }}</p>
         <hr />
         {% endfor %}
         {% else %}
             <p>No comments to this thread yet.</p>
         {% endif %}
-
 
         {% if user.is_authenticated %}
             <h2>Add new comment</h2>

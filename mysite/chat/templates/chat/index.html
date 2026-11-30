@@ -8,7 +8,15 @@
         <h1>Welcome to chat</h1>
 
         {% if user.is_authenticated %}
-        <p>You're logged in as <b>{{ user.username }}</b>.</p>
+
+<!--Flaw 1-->
+        <p>You're logged in as <a href="/chat/userpage/{{ user.id }}">{{ user.username }}</a>.</p>
+
+ <!--Fix to flaw 1-->
+    <!--
+    <p>You're logged in as <a href="/chat/userpage">{{ user.username }}</a>.</p>
+    -->
+
         <form action='/logout/' method="POST">
 			{% csrf_token %}
             <input type="submit" value="Logout"/>
@@ -23,7 +31,8 @@
         {% if threads %}
             <ul>
             {% for thread in threads %}
-                <li><a href="/chat/{{ thread.id }}/">{{ thread.header }}</a></li>
+                <li><a href="/chat/{{ thread.id }}/">{{ thread.header }}
+                    (creator: {{ thread.user.username }})</a></li>
             {% endfor %}
             </ul>
         {% else %}

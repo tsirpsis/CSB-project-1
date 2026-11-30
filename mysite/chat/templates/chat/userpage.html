@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>User page</title>
+    </head>
+    <body>
+
+        <h1>User page</h1>
+        {% if user.is_authenticated %}
+            <p>You're logged in as <b>{{ user.username }}</b>.</p>
+            <h2>Your threads</h2>
+            {% if threads %}
+                <ul>
+                {% for thread in threads %}
+                    <li>
+                    <a href="/chat/{{ thread.id }}/">{{ thread.header }}</a>
+                    <form action='/chat/delete/' method="POST" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{thread.id}}" />
+                    <input type="submit" value="Delete"/>
+                    </form>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                    <p>You haven't started any conversations yet.</p>
+            {% endif %}
+        {% endif %}
+        <a href="/chat/">To home page</a>
+    </body>
+</html>
