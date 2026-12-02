@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from .models import Thread, Message
 from django.contrib.auth.models import User
+import sqlite3
 
 def index(request):
     if request.method == "POST":
@@ -65,3 +66,30 @@ def userpage(request, user_id):
 #    threads = Thread.objects.filter(user=request.user)
 
 #    return render(request, "chat/userpage.html", {"threads": threads})
+
+# Flaw 3: Injection
+# User's search word is added directly to the sqlite query
+def search(request):
+    query = request.GET.get("query", "")
+    results = []
+
+    if query:
+        conn = sqlite3.connect("db.sqlite3")
+        cursor = conn.cursor()
+
+        # Flaw 3
+        response = cursor.execute("SELECT id, header FROM chat_thread " \
+            "WHERE header LIKE '%" + query + "%'").fetchall()
+
+        # Fix to flaw 3, use parameter
+        #sql = "SELECT id, header FROM chat_thread " \
+        #    "WHERE header LIKE ?"
+        #response = cursor.execute(sql, ("%" + query + "%",)).fetchall()
+
+        for result in response:
+            item = {'thread_id': result[0], 'thread_header':result[1]}
+            results.append(item)
+
+    threads = Thread.objects.all()
+    return render(request, 'chat/index.html',
+            {'threads': threads, 'query': query, 'results': results})

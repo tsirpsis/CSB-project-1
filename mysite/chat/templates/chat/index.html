@@ -25,7 +25,7 @@
         {% else %}
             <a href="/login/">Log in</a>
         {% endif %}
-
+        <hr />
         <h2>All threads</h2>
         
         {% if threads %}
@@ -39,6 +39,32 @@
             <p>No threads currently available.</p>
         {% endif %}
 
+        <hr />
+        <form action="/chat/search" method="GET">
+            <p><b>Search</b> thread by name</p>
+            <input type="text" name="query" value="{{ query }}" size="40"/>
+            <input type="submit" value="Search" />
+        </form>
+
+        {% if query %}
+            <h3>Results</h3>
+
+            {% if results %}
+            <ul>
+                {% for result in results %}
+                    <li>
+                    <a href="/chat/{{ result.thread_id }}/">
+                        {{ result.thread_header }} </a>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+                <p>No threads found with header {{ query }}.</p>
+            {% endif %}
+
+        {% endif %}
+
+        <hr />
         {% if user.is_authenticated %}
             <h2>Add new thread</h2>
 
