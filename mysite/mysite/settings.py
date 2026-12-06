@@ -135,3 +135,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Flaw 4 - Identification and Authentication Failures - fix
+#SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+#SESSION_COOKIE_AGE = 5 * 60
+#SESSION_SAVE_EVERY_REQUEST = True
